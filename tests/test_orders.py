@@ -41,7 +41,7 @@ def test_order_stock(
     """재고가 4개인 상품을 3개나 4개 주문하면 200 이고 재고가 줄어듭니다. 5개 주문하면 409 이고 재고가 그대로입니다."""
     response = client.post("/orders", json={"product_number": 1, "quantity": quantity}, headers=hong)
     assert response.status_code == status_code
-    assert read_stock(shop_db) == 0  # dd
+    assert read_stock(shop_db) == 0  ## dd
 
 
 # ---------- 직접 하기: Codex 와 테스트 하나 더 ----------
